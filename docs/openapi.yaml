@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Item API
+  version: 1.0.0
+  description: A simple API to read items from a dataset
+servers:
+  - url: https://psychic-eureka-r6rg4rp44wv3p7wj-3000.app.github.dev
+
+paths:
+  /items:
+    get:
+      summary: Get all items
+      description: Retrieve a list of items with optional filters
+      parameters:
+        - in: query
+          name: price[gte]
+          schema:
+            type: number
+          description: Minimum price filter
+        - in: query
+          name: price[lte]
+          schema:
+            type: number
+          description: Maximum price filter
+      responses:
+        "200":
+          description: A list of items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Item"
+
+  /items/{id}:
+    get:
+      summary: Get item by ID
+      description: Retrieve a single item by its ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Item found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: "#/components/schemas/Item"
+        "404":
+          description: Item not found
+
+components:
+  schemas:
+    Item:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        tags:
+          type: array
+          items:
+            type: string

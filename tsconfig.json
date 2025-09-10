@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES6",               // Set the JavaScript version to output.
+    "module": "commonjs",           // Use CommonJS modules (standard for Node.js).
+    "outDir": "./dist",             // Output compiled JavaScript files to 'dist'.
+    "rootDir": "./src",             // TypeScript source files will be in the 'src' folder.
+    "esModuleInterop": true,        // Enables compatibility between CommonJS and ES Modules.
+    "skipLibCheck": true,           // Skips checking types of declaration files.
+    "strict": true,                  // Enables all strict type-checking options.
+    "resolveJsonModule": true,
+  },
+  "include": ["src/**/*.ts"],         // Files to include in compilation.
+  "exclude": ["node_modules"]         // Files to exclude from compilation.
+}
