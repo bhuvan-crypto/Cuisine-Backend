@@ -5,11 +5,12 @@ import YAML from "yamljs";
 import { errorHandler } from "./middleware/errorHandler";
 import { logger } from "./middleware/logger";
 import cors from "cors";
+import { connectDB } from "./database/db";
 
 const app = express();
 const port = 3000;
 
-
+connectDB();
 app.use(logger);
 app.use(express.json());
 app.use("/items", itemRoutes);
